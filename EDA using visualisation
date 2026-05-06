@@ -1,0 +1,152 @@
+-- Exploratory Data Analysis using Visualization Assignment Solution
+-- Dataset: Titanic_Dataset
+
+-- Load Dataset and Basic Exploration
+-- Answer:
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("Titanic.csv")
+
+print(df.head())
+print(df.info())
+print(df.describe())
+
+-- Handle Missing Values
+df['Age'].fillna(df['Age'].median(), inplace=True)
+
+-- Q1. Countplot for Number of Passengers by Gender
+-- Answer:
+sns.countplot(x='Sex', data=df)
+plt.title("Passenger Count by Gender")
+plt.xlabel("Gender")
+plt.ylabel("Count")
+plt.show()
+
+-- Interpretation:
+-- Male passengers are significantly higher than female passengers.
+
+-- Q2. Bar Chart for Passenger Class
+-- Answer:
+sns.countplot(x='Pclass', data=df, palette='Set2')
+plt.title("Passenger Count by Class")
+plt.xlabel("Passenger Class")
+plt.ylabel("Count")
+plt.show()
+
+-- Interpretation:
+-- Most passengers belonged to third class.
+
+-- Q3. Histogram for Age Distribution
+-- Answer:
+plt.hist(df['Age'], bins=20)
+plt.title("Age Distribution")
+plt.xlabel("Age")
+plt.ylabel("Frequency")
+plt.show()
+
+-- Interpretation:
+-- Most passengers were young adults between ages 20–40.
+
+-- Q4. Boxplot for Fare Outliers
+-- Answer:
+sns.boxplot(y='Fare', data=df)
+plt.title("Boxplot of Fare")
+plt.ylabel("Fare")
+plt.show()
+
+-- Interpretation:
+-- Significant fare outliers exist,
+-- indicating some passengers paid extremely high ticket prices.
+
+-- Q5a. Scatterplot between Age and Fare
+-- Answer:
+sns.scatterplot(x='Age', y='Fare', data=df)
+plt.title("Age vs Fare")
+plt.xlabel("Age")
+plt.ylabel("Fare")
+plt.show()
+
+-- Interpretation:
+-- No strong direct relationship exists between age and fare.
+
+-- Q5b. Scatterplot between Family Size and Fare
+-- Answer:
+df['Family_Size'] = df['SibSp'] + df['Parch']
+
+sns.scatterplot(x='Family_Size', y='Fare', data=df)
+plt.title("Family Size vs Fare")
+plt.xlabel("Family Size")
+plt.ylabel("Fare")
+plt.show()
+
+-- Interpretation:
+-- Passengers with larger family sizes often paid higher fares.
+
+-- Q6. Survival Count by Gender
+-- Answer:
+sns.countplot(x='Sex', hue='Survived', data=df)
+plt.title("Survival Count by Gender")
+plt.xlabel("Gender")
+plt.ylabel("Count")
+plt.show()
+
+-- Interpretation:
+-- Female passengers had a much higher survival rate than males.
+
+-- Q7. Survival by Passenger Class
+-- Answer:
+sns.barplot(x='Pclass', y='Survived', data=df)
+plt.title("Survival Rate by Passenger Class")
+plt.xlabel("Passenger Class")
+plt.ylabel("Survival Rate")
+plt.show()
+
+-- Interpretation:
+-- First-class passengers had the highest survival probability.
+
+-- Q8. Correlation Heatmap
+-- Answer:
+plt.figure(figsize=(10,6))
+
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm')
+
+plt.title("Correlation Heatmap")
+plt.show()
+
+-- Interpretation:
+-- Fare positively correlates with survival.
+-- Passenger class negatively correlates with survival.
+
+-- Q9. Passenger Class with Highest Average Fare
+-- Answer:
+avg_fare = df.groupby('Pclass')['Fare'].mean()
+
+print(avg_fare)
+
+highest_fare_class = avg_fare.idxmax()
+
+print("Highest Average Fare Class:", highest_fare_class)
+
+-- Interpretation:
+-- First-class passengers paid the highest average fare.
+
+-- Q10. Final Insights
+-- Answer:
+
+-- Insight 1:
+-- Most Titanic passengers belonged to third class.
+
+-- Insight 2:
+-- Women had significantly higher survival rates than men.
+
+-- Insight 3:
+-- First-class passengers had better survival chances.
+
+-- Insight 4:
+-- Fare distribution contains major outliers,
+-- showing presence of luxury-class tickets.
+
+-- Insight 5:
+-- Passenger class and fare strongly influenced survival outcomes.
